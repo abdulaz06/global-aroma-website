@@ -6,15 +6,23 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { brokenInternalLinks, build, files, pageRoutes, parseHeaders, read, ROOT } from './helpers';
-import { productionBuildEnv } from './mock-env';
+import { after, before } from 'node:test';
+import { startMockStore, type MockStore } from '../fixtures/store-api/mock-store';
 
 const DEMO_ONLY = ['/review/', '/staff-demo/', '/studio/', '/studio/make/', '/studio/reel/', '/brief/', '/proposal/'];
 const NOINDEX = 'noindex, nofollow, noarchive';
 
-test('demo (default) produces exactly the routes and files of the current demonstration', () => {
-  const r = build('demo', {});
+// Production builds read the catalogue live; here "live" is a local mock
+// Store API serving the snapshot's public facts. The real store is never called.
+let store: MockStore;
+before(async () => { store = await startMockStore(); });
+after(async () => { await store.close(); });
+const productionBuildEnv = () => ({ CATALOG_SOURCE: 'live', CATALOG_ORIGIN: store.origin });
+
+test('demo (default) produces exactly the routes and files of the current demonstration', async () => {
+  const r = await build('demo', {});
   assert.equal(r.status, 0, r.out);
-  const expected = readFileSync(`${ROOT}tests/build/demo-files.txt`, 'utf8').trim().split('\n');
+  const expected = readFileSync(`${ROOT}tests/build/demo-files.txt`, 'utf8').trim().split(/\r?\n/);
   const actual = files(r.dir).filter((f) => !f.startsWith('/_astro/') && f !== '/_headers' && f !== '/_redirects');
   assert.deepEqual(actual, expected);
   for (const p of DEMO_ONLY) assert.ok(pageRoutes(r.dir).includes(p), `demo keeps ${p}`);
@@ -27,8 +35,8 @@ test('demo (default) produces exactly the routes and files of the current demons
   assert.match(home, /Concept image/);
 });
 
-test('preview removes demo-only routes but stays noindex', () => {
-  const r = build('preview', { PUBLIC_DEPLOY_TARGET: 'preview' });
+test('preview removes demo-only routes but stays noindex', async () => {
+  const r = await build('preview', { PUBLIC_DEPLOY_TARGET: 'preview' });
   assert.equal(r.status, 0, r.out);
   const routes = pageRoutes(r.dir);
   for (const p of DEMO_ONLY) assert.ok(!routes.includes(p), `preview must not contain ${p}`);
@@ -41,8 +49,8 @@ test('preview removes demo-only routes but stays noindex', () => {
   assert.deepEqual(brokenInternalLinks(r.dir), []);
 });
 
-test('production removes demo-only routes, the preview bar and concept labels, and allows indexing', () => {
-  const r = build('production', { ...productionBuildEnv(), PUBLIC_DEPLOY_TARGET: 'production', PUBLIC_SITE_URL: 'https://www.example.com' });
+test('production removes demo-only routes, the preview bar and concept labels, and allows indexing', async () => {
+  const r = await build('production', { ...productionBuildEnv(), PUBLIC_DEPLOY_TARGET: 'production', PUBLIC_SITE_URL: 'https://www.example.com' });
   assert.equal(r.status, 0, r.out);
   const all = files(r.dir);
   const routes = pageRoutes(r.dir);
@@ -70,14 +78,14 @@ test('production removes demo-only routes, the preview bar and concept labels, a
   assert.deepEqual(brokenInternalLinks(r.dir), []);
 });
 
-test('production refuses to build without PUBLIC_SITE_URL', () => {
-  const r = build('production-nosite', { ...productionBuildEnv(), PUBLIC_DEPLOY_TARGET: 'production' });
+test('production refuses to build without PUBLIC_SITE_URL', async () => {
+  const r = await build('production-nosite', { ...productionBuildEnv(), PUBLIC_DEPLOY_TARGET: 'production' });
   assert.notEqual(r.status, 0);
   assert.match(r.out, /needs PUBLIC_SITE_URL/);
 });
 
-test('an unknown target is rejected', () => {
-  const r = build('bogus', { PUBLIC_DEPLOY_TARGET: 'staging' });
+test('an unknown target is rejected', async () => {
+  const r = await build('bogus', { PUBLIC_DEPLOY_TARGET: 'staging' });
   assert.notEqual(r.status, 0);
   assert.match(r.out, /PUBLIC_DEPLOY_TARGET must be one of demo, preview, production/);
 });

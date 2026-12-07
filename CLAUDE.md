@@ -37,7 +37,7 @@ npm run dev | build | preview | check
 npm run test:unit        # node:test unit tests
 npm test                 # Playwright against the demo build
 npm run test:build       # builds demo/preview/production into dist-<target> and checks routes + headers
-npm run build:production # production target (needs CATALOG_SOURCE=live and a reachable CATALOG_ORIGIN)
+PUBLIC_DEPLOY_TARGET=production CATALOG_SOURCE=live PUBLIC_SITE_URL=… npm run build   # production target
 npm run catalog:audit    # the ONE permitted live Store API read (cached to .cache/, git-ignored)
 npm run wp:dev           # local WordPress + WooCommerce via Playground
 npm run plugin:build | plugin:zip | plugin:lint | test:wp

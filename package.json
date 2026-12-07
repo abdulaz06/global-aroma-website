@@ -13,7 +13,8 @@
     "reel": "node scripts/render-reel.mjs",
     "test:unit": "node --import tsx --test tests/unit/*.test.ts",
     "proposal": "node scripts/render-proposal.mjs",
-    "test:build": "node --import tsx --test --test-concurrency=1 tests/build/*.test.ts"
+    "test:build": "node --import tsx --test --test-concurrency=1 tests/build/*.test.ts",
+    "catalog:audit": "node --import tsx scripts/catalog-audit.ts"
   },
   "keywords": [],
   "author": "",

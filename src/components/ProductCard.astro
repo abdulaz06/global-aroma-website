@@ -13,10 +13,10 @@ const { p, eager = false, detailsHref } = Astro.props;
 const Media = detailsHref ? 'a' : 'button';
 const vol = p.buy.option ?? p.variations.find((v) => v.purchasable && v.volume)?.volume ?? null;
 const mediaProps: Record<string, string | number> = detailsHref ? { href: `${detailsHref}#p-${p.id}`, tabindex: -1 } : { type: 'button', 'data-open-product': p.id };
-const text = [p.title, p.name, p.sku, p.summary, p.scent?.family, ...(p.scent ? [...p.scent.top, ...p.scent.heart, ...p.scent.base] : [])].filter(Boolean).join(' ').toLowerCase();
+const text = [p.title, p.name, p.sku, p.summary, p.shownNotes?.family, ...(p.shownNotes ? [...p.shownNotes.top, ...p.shownNotes.heart, ...p.shownNotes.base] : [])].filter(Boolean).join(' ').toLowerCase();
 ---
 <li class="pc" id={`p-${p.id}`} data-product data-id={p.id} data-cat={p.category} data-price={p.price ?? ''} data-name={p.title} data-text={text}
-  data-accords={p.scent?.dominant.join(' ') ?? ''} data-notes={String(!!p.scent)} data-buyable={String(p.purchasable)}>
+  data-accords={p.shownNotes?.dominant.join(' ') ?? ''} data-notes={String(!!p.shownNotes)} data-buyable={String(p.purchasable)}>
   <Media class="pc-media" {...mediaProps} aria-label={`Details: ${p.title}`}>
     {p.signature ? (
       <>
@@ -38,10 +38,10 @@ const text = [p.title, p.name, p.sku, p.summary, p.scent?.family, ...(p.scent ? 
     {p.hvac && <span class="pc-tag">HVAC</span>}
   </Media>
   <div class="pc-body">
-    <p class="pc-kind label label-muted">{p.category === 'oils' ? (p.scent ? p.scent.family : 'Diffuser oil') : 'Diffuser'}</p>
+    <p class="pc-kind label label-muted">{p.category === 'oils' ? (p.shownNotes?.family ? p.shownNotes.family : 'Diffuser oil') : 'Diffuser'}</p>
     <h3 class="pc-name">{detailsHref ? <a href={`${detailsHref}#p-${p.id}`}>{p.title}</a> : <button type="button" data-open-product={p.id}>{p.title}</button>}</h3>
-    {p.scent
-      ? <p class="pc-acc">{p.scent.dominant.slice(0, 2).map((a) => <span><i class="dot" style={`background:${PIGMENT[a]}`} />{ACCORD_LABEL[a]}</span>)}</p>
+    {p.shownNotes
+      ? <p class="pc-acc">{p.shownNotes.dominant.slice(0, 2).map((a) => <span><i class="dot" style={`background:${PIGMENT[a]}`} />{ACCORD_LABEL[a]}</span>)}</p>
       : <p class="pc-sum">{p.summary ?? (p.category === 'oils' ? 'Notes on request.' : '')}</p>}
     <p class="pc-price">
       {p.purchasable

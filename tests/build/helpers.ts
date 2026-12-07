@@ -2,7 +2,7 @@
  * Helpers for build tests: run `astro build` for a deploy target into
  * dist-<name>/ and inspect the output.
  */
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
@@ -11,20 +11,24 @@ export const ROOT = new URL('../../', import.meta.url).pathname.replace(/^\/([A-
 export interface BuildResult { status: number | null; out: string; dir: string }
 
 /** Builds once per (name) per process. */
-const cache = new Map<string, BuildResult>();
-export function build(name: string, env: Record<string, string | undefined>): BuildResult {
+const cache = new Map<string, Promise<BuildResult>>();
+export function build(name: string, env: Record<string, string | undefined>): Promise<BuildResult> {
   const hit = cache.get(name);
   if (hit) return hit;
   const dir = join(ROOT, `dist-${name}`);
-  const r = spawnSync(process.execPath, [join(ROOT, 'node_modules/astro/bin/astro.mjs'), 'build'], {
-    cwd: ROOT,
-    env: { ...process.env, CATALOG_SOURCE: undefined, CATALOG_ORIGIN: undefined, PUBLIC_SITE_URL: undefined, ...env, ASTRO_OUT_DIR: dir, ASTRO_TELEMETRY_DISABLED: '1' },
-    encoding: 'utf8',
-    timeout: 300_000,
+  const run = new Promise<BuildResult>((resolve) => {
+    const childEnv: Record<string, string> = {};
+    const merged = { ...process.env, CATALOG_SOURCE: undefined, CATALOG_ORIGIN: undefined, PUBLIC_SITE_URL: undefined, PUBLIC_DEPLOY_TARGET: undefined, ...env, ASTRO_OUT_DIR: dir, ASTRO_TELEMETRY_DISABLED: '1' };
+    for (const [k, v] of Object.entries(merged)) if (v !== undefined) childEnv[k] = v;
+    const child = spawn(process.execPath, [join(ROOT, 'node_modules/astro/bin/astro.mjs'), 'build'], { cwd: ROOT, env: childEnv });
+    let out = '';
+    child.stdout.on('data', (d) => (out += d));
+    child.stderr.on('data', (d) => (out += d));
+    const timer = setTimeout(() => child.kill(), 300_000);
+    child.on('close', (status) => { clearTimeout(timer); resolve({ status, out, dir }); });
   });
-  const res = { status: r.status, out: `${r.stdout}\n${r.stderr}`, dir };
-  cache.set(name, res);
-  return res;
+  cache.set(name, run);
+  return run;
 }
 
 export function files(dir: string): string[] {

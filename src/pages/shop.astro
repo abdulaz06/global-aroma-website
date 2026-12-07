@@ -1,8 +1,8 @@
 ---
 import { safeJson } from '../lib/safe-json';
 /**
- * Shop: the merchant's whole public catalogue (synced from the WooCommerce
- * Store API), with purchase hand-off to the existing store. This page never
+ * Shop: the merchant's whole public catalogue (from the WooCommerce Store
+ * API at build time, or the dated snapshot outside production), with purchase hand-off to the existing store. This page never
  * takes payment or creates orders. See docs/07 and docs/11.
  */
 import Base from '../layouts/Base.astro';
@@ -14,7 +14,7 @@ import { company } from '../data/company';
 
 const counts = { all: shopProducts.length, oils: shopProducts.filter((p) => p.category === 'oils').length, diffusers: shopProducts.filter((p) => p.category === 'diffusers').length };
 const buyable = shopProducts.filter((p) => p.purchasable).length;
-const accords = ACCORDS.filter((a) => shopProducts.some((p) => p.scent?.dominant.includes(a)));
+const accords = ACCORDS.filter((a) => shopProducts.some((p) => p.shownNotes?.dominant.includes(a)));
 // Default order: priced items first, oils with notes first, then by name.
 const ordered = [...shopProducts].sort((a, b) =>
   (+b.purchasable - +a.purchasable) || (a.category === b.category ? 0 : a.category === 'oils' ? -1 : 1) || (+!!b.scent - +!!a.scent) || a.title.localeCompare(b.title));

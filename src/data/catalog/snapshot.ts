@@ -116,6 +116,9 @@ export const snapshotProducts: Product[] = ROWS.map(([id, name, slug, sku, categ
           price: known ? known.price : is500 ? price : 0,
           purchasable: known ? known.purchasable : is500,
           verified: !!known,
+          // Only variations read individually carry their attributes; the
+          // audit saw `attribute_pa_volume` in the store's own add-to-cart URL.
+          attributes: known && vol !== '-' ? [{ name: 'Volume', param: 'attribute_pa_volume', value: vol, label: vol.replace('ml', ' ml') }] : [],
         };
       })
     : [];
