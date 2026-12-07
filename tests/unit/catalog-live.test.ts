@@ -188,7 +188,7 @@ test('simple products link with add-to-cart only; local attribute names are sani
 test('every purchasable variation in a good live read gets a link with its own attributes', async () => {
   const c = await liveFrom('ok');
   const links = c.products.flatMap(cartLinks);
-  const priced = c.products.flatMap((p) => (p.type === 'variable' ? p.variations.filter((v) => v.purchasable && v.attributes.every((a) => a.value)) : p.purchasable ? [p] : []));
+  const priced = c.products.flatMap((p): unknown[] => (p.type === 'variable' ? p.variations.filter((v) => v.purchasable && v.attributes.every((a) => a.value)) : p.purchasable ? [p] : []));
   assert.equal(links.length, priced.length);
   for (const l of links) assert.match(l.cartUrl, /^https:\/\/globalaroma\.me\/product\/[a-z0-9-]+\/\?(attribute_[a-z0-9_-]+=[^&]+&)*(variation_id=\d+&)?add-to-cart=\d+$/);
 });

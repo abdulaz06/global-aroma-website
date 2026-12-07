@@ -66,8 +66,13 @@ export function recordedFixture(file: string): { products: Raw[]; variations: Ra
 
 function apply(mode: MockMode, f: { products: Raw[]; variations: Raw[] }) {
   const products = structuredClone(f.products), variations = structuredClone(f.variations);
-  const firstSimple = products.find((p) => p.type === 'simple' && p.is_purchasable);
-  const firstOil = products.find((p) => p.categories?.[0]?.slug === 'oils' && p.type === 'variable');
+  const find = (pred: (p: Raw) => boolean, what: string): Raw => {
+    const hit = products.find(pred);
+    if (!hit) throw new Error(`mock store: fixture has no ${what}`);
+    return hit;
+  };
+  const firstSimple = find((p) => p.type === 'simple' && p.is_purchasable, 'purchasable simple product');
+  const firstOil = find((p) => p.categories?.[0]?.slug === 'oils' && p.type === 'variable', 'variable oil');
   switch (mode) {
     case 'empty': return { products: [], variations: [] };
     case 'few': return { products: products.slice(0, 20), variations };
