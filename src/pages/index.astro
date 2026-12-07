@@ -1,4 +1,5 @@
 ---
+import { DEPLOY } from '../lib/deploy-target';
 import { safeJson } from '../lib/safe-json';
 import Base from '../layouts/Base.astro';
 import Pattern from '../components/Pattern.astro';
@@ -61,7 +62,7 @@ const productCount = shopProducts.length;
         <a class="btn btn-line" href="/brief">Start a brief</a>
       </div>
     </div>
-    <p class="hero-cap wrap"><span class="label">Concept image</span> The lines are the signature of <a href={`/aroma#scent-${heroScent.slug}`}>{heroScent.title}</a>, drawn from its notes.</p>
+    <p class="hero-cap wrap">{DEPLOY.conceptLabels && <><span class="label">Concept image</span>{" "}</>}The lines are the signature of <a href={`/aroma#scent-${heroScent.slug}`}>{heroScent.title}</a>, drawn from its notes.</p>
   </section>
 
   <section class="section divs-sec" aria-labelledby="div-h">
@@ -74,7 +75,7 @@ const productCount = shopProducts.length;
         {divisions.map((d, i) => (
           <li class="dcard reveal" style={`--c:${accent[d.id]};--ct:var(--${d.id}-text)`}>
             <a href={d.href} class="dcard-link">
-              <span class="figure dcard-img"><Image src={divPhoto[d.id].img} alt={divPhoto[d.id].alt} widths={[480, 800]} sizes="(max-width: 860px) 100vw, 33vw" loading="lazy" /><span class="tag">Concept image</span></span>
+              <span class="figure dcard-img"><Image src={divPhoto[d.id].img} alt={divPhoto[d.id].alt} widths={[480, 800]} sizes="(max-width: 860px) 100vw, 33vw" loading="lazy" />{DEPLOY.conceptLabels && <span class="tag">Concept image</span>}</span>
               <span class="dcard-line" aria-hidden="true"><Pattern behaviour={d.behaviour} w={600} h={56} lines={d.behaviour === 'weave' ? 3 : 5} seed={d.id + 'card'} accent={hex[d.id]} /></span>
               <span class="label label-muted">0{i + 1} · {d.kicker}</span>
               <span class="dcard-name serif">{d.name}</span>
@@ -128,7 +129,7 @@ const productCount = shopProducts.length;
           <li class="space">
             <div class="figure space-img">
               <Image src={s.img} alt={s.alt} widths={[420, 640, 900]} sizes="(max-width: 640px) 82vw, 30rem" loading="lazy" />
-              <span class="tag">Concept image</span>
+              {DEPLOY.conceptLabels && <span class="tag">Concept image</span>}
             </div>
             <div class="space-body">
               <h3 class="h3">{s.name}</h3>

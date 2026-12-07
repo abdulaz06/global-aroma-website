@@ -1,0 +1,65 @@
+/* Order screen styles: the demonstration's staff.css with the brand tokens and fonts, adapted to wp-admin. */
+@import '../../../src/styles/staff.css';
+
+/* Brand fonts, Latin subset only (the screen's text is English). */
+@font-face { font-family: 'Schibsted Grotesk Variable'; font-style: normal; font-display: swap; font-weight: 400 900; src: url('@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 400; src: url('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 500; src: url('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
+.ga-os-wrap {
+  --ink: #1a1714;
+  --f-sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  margin: 0 0 0 -20px;
+  background: #f7f5f0;
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+.ga-os-wrap *, .ga-os-wrap *::before, .ga-os-wrap *::after { box-sizing: border-box; }
+.ga-os-wrap h1, .ga-os-wrap h2, .ga-os-wrap h3, .ga-os-wrap p, .ga-os-wrap ol, .ga-os-wrap ul { margin: 0; padding: 0; color: inherit; }
+.ga-os-wrap ol, .ga-os-wrap ul { list-style: none; }
+.ga-os-wrap a { color: inherit; }
+.ga-os-wrap button, .ga-os-wrap input, .ga-os-wrap select, .ga-os-wrap textarea { font-family: inherit; color: inherit; }
+.ga-os-wrap .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ga-os-wrap :focus-visible { outline: 2px solid #2c42a0; outline-offset: 2px; box-shadow: none; }
+
+/* wp-admin: the admin bar replaces the demo banner above the sticky header. */
+.ga-os-wrap .sw { min-height: calc(100vh - 32px); }
+.ga-os-wrap .sw-top { top: 32px; }
+@media (max-width: 782px) { .ga-os-wrap { margin-left: -10px; } .ga-os-wrap .sw-top { top: 0; position: static; } }
+.ga-os-wrap .sw-mark { background: var(--ink) url('./mark.svg') center/cover; }
+.ga-os-wrap .sw-orders-head h2 { font: 650 1.2rem/1.2 var(--f-sans); letter-spacing: -0.01em; }
+.ga-os-wrap .sw-filters input, .ga-os-wrap .sw-filters select { max-width: none; box-shadow: none; line-height: 1.4; }
+.ga-os-wrap .sw-filters select { padding-right: 1.8rem; }
+.ga-os-wrap .sw-stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .ga-os-wrap .sw-stats-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Touch targets: at least 44 px. */
+.ga-os-wrap .sw-btn, .ga-os-wrap .sw-icon-btn, .ga-os-wrap .sw-tab { min-height: 44px; }
+.ga-os-wrap .sw-icon-btn { width: 44px; height: 44px; }
+.ga-os-wrap .sw-filters input, .ga-os-wrap .sw-filters select { min-height: 44px; }
+.ga-os-wrap .sw-row-btn { min-height: 44px; }
+.ga-os-wrap .sw-btn-sm { min-height: 44px; }
+.ga-os-wrap .sw-x { width: 44px; height: 44px; }
+
+.ga-os-wrap .sw-sync { font-size: 0.78rem; }
+.ga-os-wrap .sw-alert { margin: 1rem clamp(1rem, 3vw, 2rem) 0; padding: 0.75rem 1rem; border: 1px solid #d9a99f; background: #fbeeea; color: #6d1f14; border-radius: 8px; }
+.ga-os-wrap .sw-pager { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1rem; border-top: 1px solid #ece7de; }
+.ga-os-wrap .sw-notice { margin: 0 1.25rem 0.75rem; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.88rem; }
+.ga-os-wrap .sw-notice-ok, .sw-drawer .sw-notice-ok { background: #e3f0e8; color: #1f4d37; }
+.ga-os-wrap .sw-notice-err, .sw-drawer .sw-notice-err { background: #fbeeea; color: #6d1f14; }
+.sw-drawer .sw-next { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sw-drawer .sw-confirm { display: grid; gap: 0.6rem; background: #f7f3eb; border-radius: 8px; padding: 0.8rem; }
+.sw-drawer .sw-confirm-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sw-drawer .sw-note-field { display: grid; gap: 0.25rem; font-size: 0.82rem; color: #615a51; }
+.sw-drawer .sw-note-field textarea { width: 100%; border: 1px solid #ddd7cc; border-radius: 6px; padding: 0.5rem; font: inherit; color: #1a1714; }
+.sw-drawer .sw-sample { background: #efeae1; color: #3d352c; margin-left: 0.4rem; }
+.sw-drawer a.sw-btn { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
+/* The drawer is a top-layer dialog: give it the tokens directly. */
+.sw-drawer { --ink: #1a1714; --bd: #ddd7cc; --bg: #fffdf9; --mut: #615a51; --blue: #2c42a0; --green: #2f6b4f; --amber: #8a5a10; --red: #9b2c1d; --f-sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif; --f-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; --ease: cubic-bezier(0.22, 1, 0.36, 1); font-family: var(--f-sans); color: var(--ink); }
+.sw-drawer h2, .sw-drawer h3, .sw-drawer p, .sw-drawer ol { margin: 0; padding: 0; }
+.sw-drawer ol { list-style: none; }
+@media (min-width: 783px) { .sw-drawer { margin-top: 32px; height: calc(100dvh - 32px); max-height: calc(100dvh - 32px); } }

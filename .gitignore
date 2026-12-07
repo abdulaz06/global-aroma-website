@@ -12,3 +12,13 @@ src/generated/
 # Proposal render scratch
 proposal/.render.html
 proposal/*.pdf
+
+# Local env, caches and per-target builds
+.env
+.env.*
+!.env.example
+.cache/
+dist-*/
+.claude/settings.local.json
+wordpress/ga-order-screen/assets/
+wordpress/dist/

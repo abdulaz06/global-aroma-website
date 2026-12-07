@@ -1,4 +1,5 @@
 ---
+import { DEPLOY } from '../lib/deploy-target';
 import Base from '../layouts/Base.astro';
 import Pattern from './Pattern.astro';
 import AddButton from './AddButton.astro';
@@ -58,7 +59,7 @@ const hexOf: Record<string, string> = { aroma: '#b4612a', hospitality: '#3e5c50'
 
   <section class="section tint" aria-labelledby="fit-h">
     <div class="wrap d-split">
-      <div class="figure d-img reveal"><Image src={image} alt={imageAlt} widths={[640, 1000, 1400]} sizes="(max-width: 860px) 100vw, 50vw" /><span class="tag">Concept image</span></div>
+      <div class="figure d-img reveal"><Image src={image} alt={imageAlt} widths={[640, 1000, 1400]} sizes="(max-width: 860px) 100vw, 50vw" />{DEPLOY.conceptLabels && <span class="tag">Concept image</span>}</div>
       <div class="d-fit">
         <p class="label label-muted kicker">Where it fits</p>
         <h2 class="h1" id="fit-h">For the spaces that depend on it.</h2>

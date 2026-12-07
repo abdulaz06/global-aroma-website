@@ -1,7 +1,8 @@
 /**
  * Shop interactions: category, search, character filters, sort, progressive
- * "show more", URL state, product dialog, and a live price/stock refresh
- * from /api/catalog.json that falls back to the build-time data (and says so).
+ * "show more", URL state and the product dialog. Prices and availability are
+ * the build-time catalogue's (snapshot, or the live Store API read in
+ * production); the page states when they were read.
  */
 import { brief } from './brief-store';
 import { showToast } from './site';
@@ -152,6 +153,8 @@ function openProduct(id: number, from?: HTMLElement | null) {
   if (p.notes) {
     src.textContent = p.notesSource === 'collection'
       ? 'Notes from the published Global Aroma scent collection.'
+      : p.notesSource === 'store-attributes'
+      ? 'Notes as listed on the Global Aroma store.'
       : 'Notes as listed in this product’s store description.';
   } else if (p.category === 'oils') src.textContent = 'The store doesn’t list notes for this oil. Ask the team, or request a sample.';
   const flags = p.flags.filter((f) => !/volume options/.test(f));

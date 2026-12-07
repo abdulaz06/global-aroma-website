@@ -31,7 +31,8 @@ function titleCase(s: string) {
     .replace(/\b(Ed|Jnt|Af|Tfr|He)\b/g, (m) => m.toUpperCase());
 }
 
-function analyse(s: RawScent) {
+/** Accord shares and character from a note list (also used for notes read from store attributes). */
+export function analyse(s: Pick<RawScent, 'top' | 'heart' | 'base'>) {
   const accords = Object.fromEntries(ACCORDS.map((a) => [a, 0])) as Record<Accord, number>;
   let w = 0, d = 0, total = 0;
   (['top', 'heart', 'base'] as const).forEach((layer) => {

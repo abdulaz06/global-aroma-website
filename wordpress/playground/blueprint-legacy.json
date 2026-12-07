@@ -1,0 +1,11 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": { "title": "Global Aroma Order Screen: local test site (HPOS off, synthetic data)", "author": "global-aroma-dev" },
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": false },
+  "steps": [
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
+    { "step": "activatePlugin", "pluginPath": "ga-order-screen/ga-order-screen.php" },
+    { "step": "runPHP", "code": "<?php define( 'GA_SEED_HPOS', 'off' ); require '/seed/seed.php';" }
+  ]
+}

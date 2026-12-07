@@ -1,4 +1,5 @@
 ---
+import { DEPLOY } from '../lib/deploy-target';
 import { safeJson } from '../lib/safe-json';
 import Base from '../layouts/Base.astro';
 import ScentMap from '../components/ScentMap.astro';
@@ -126,7 +127,7 @@ const sorted = [...scents].sort((a, b) => a.title.localeCompare(b.title));
 
   <section class="section tint" id="home-fragrance" aria-labelledby="home-h">
     <div class="wrap split">
-      <div class="figure split-img reveal reed"><Image src={reed} alt="A reed diffuser on a stone ledge in warm evening light" widths={[640, 1000, 1400]} sizes="(max-width: 860px) 100vw, 50vw" /><span class="tag">Concept image</span></div>
+      <div class="figure split-img reveal reed"><Image src={reed} alt="A reed diffuser on a stone ledge in warm evening light" widths={[640, 1000, 1400]} sizes="(max-width: 860px) 100vw, 50vw" />{DEPLOY.conceptLabels && <span class="tag">Concept image</span>}</div>
       <div class="split-body">
         <p class="label label-muted kicker">Home fragrance</p>
         <h2 class="h1" id="home-h">Candles, reed diffusers &amp; room spray.</h2>
@@ -143,7 +144,7 @@ const sorted = [...scents].sort((a, b) => a.title.localeCompare(b.title));
 
   <section class="section" id="sampler" aria-labelledby="box-h">
     <div class="wrap split split-rev">
-      <div class="figure split-img reveal"><Image src={oil} alt="Amber fragrance oil being drawn from a glass bottle with a dropper" widths={[640, 1000]} sizes="(max-width: 860px) 100vw, 50vw" /><span class="tag">Concept image</span></div>
+      <div class="figure split-img reveal"><Image src={oil} alt="Amber fragrance oil being drawn from a glass bottle with a dropper" widths={[640, 1000]} sizes="(max-width: 860px) 100vw, 50vw" />{DEPLOY.conceptLabels && <span class="tag">Concept image</span>}</div>
       <div class="split-body">
         <p class="label label-muted kicker">Scent box</p>
         <h2 class="h1" id="box-h">Try 21 fragrances in the space itself.</h2>

@@ -8,7 +8,8 @@ const rawVariable = {
   permalink: 'https://globalaroma.me/product/arabic-coffee/', is_purchasable: true, is_in_stock: true,
   prices: { price: '28000', currency_minor_unit: 2 }, categories: [{ slug: 'oils' }],
   images: [{ src: 'https://globalaroma.me/wp-content/uploads/2026/10/Untitled-design-2.png' }],
-  variations: [{ id: 5391, attributes: [{ value: '100ml' }] }, { id: 5394, attributes: [{ value: '500ml' }] }],
+  attributes: [{ id: 3, name: 'Volume', taxonomy: 'pa_volume', has_variations: true, terms: [{ id: 1, name: '100ml', slug: '100ml' }, { id: 2, name: '500ml', slug: '500ml' }] }],
+  variations: [{ id: 5391, attributes: [{ name: 'Volume', value: '100ml' }] }, { id: 5394, attributes: [{ name: 'Volume', value: '500ml' }] }],
 };
 const details = new Map<number, any>([
   [5391, { is_purchasable: false, prices: { price: '0', currency_minor_unit: 2 } }],

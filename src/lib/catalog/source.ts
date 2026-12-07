@@ -1,14 +1,18 @@
 /**
- * The catalogue used by the demonstration: a verified, dated snapshot of the
- * public Global Aroma store (docs/11-catalogue.md). It is not synchronised
- * live; the page says when it was read, and the store remains authoritative.
+ * The catalogue the pages build from. Pages import this module directly, so
+ * the HTML always reflects the data read during this build: there is no
+ * generated file read by path (the Phase B stale-data bug, brief §5/§7.1).
+ *
+ * Top-level await: the module is evaluated once per build, so one store read
+ * serves every page. Source rules are in ./load.ts (snapshot by default,
+ * live required for production, no silent fallback).
  */
-import { snapshotMeta, snapshotProducts } from '../../data/catalog/snapshot';
 import { overlay } from '../../data/catalog/overlay';
-import { buyAction } from './normalize';
+import { buyAction } from './cart';
+import { loadCatalog } from './load';
 import type { Catalog } from './types';
 
-export const catalog: Catalog = { meta: snapshotMeta, products: snapshotProducts };
+export const catalog: Catalog = await loadCatalog(process.env);
 
 /** Collection slug → its own store listing (same name and notes, purchasable). */
 export const storeByCollection: Record<string, { id: number; url: string; cartUrl: string | null; price: number; option: string | null }> = {};
