@@ -20,5 +20,5 @@ proposal/*.pdf
 .cache/
 dist-*/
 .claude/settings.local.json
-wordpress/ga-order-screen/assets/*.js.map
+wordpress/ga-order-screen/assets/
 wordpress/dist/

@@ -31,3 +31,31 @@ jobs:
         with:
           name: playwright-results
           path: test-results/
+
+  # Order screen plugin: PHP runs in WebAssembly (php-wasm, WordPress Playground),
+  # so no PHP install is needed. The Playground sites hold synthetic data only and
+  # download WordPress and WooCommerce from wordpress.org.
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run plugin:lint
+      - run: npm run test:plugin-unit
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:wp
+      - run: npm run plugin:zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ga-order-screen-zip
+          path: wordpress/dist/*.zip
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: plugin-test-results
+          path: test-results/

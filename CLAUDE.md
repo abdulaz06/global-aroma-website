@@ -40,7 +40,7 @@ npm run test:build       # builds demo/preview/production into dist-<target> and
 PUBLIC_DEPLOY_TARGET=production CATALOG_SOURCE=live PUBLIC_SITE_URL=… npm run build   # production target
 npm run catalog:audit    # the ONE permitted live Store API read (cached to .cache/, git-ignored)
 npm run wp:dev           # local WordPress + WooCommerce via Playground
-npm run plugin:build | plugin:zip | plugin:lint | test:wp
+npm run plugin:build | plugin:zip | plugin:lint | test:plugin-unit | test:wp   # plugin (php-wasm + Playground, no local PHP)
 ```
 
 ## Environment variables

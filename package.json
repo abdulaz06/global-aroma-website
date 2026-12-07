@@ -14,7 +14,13 @@
     "test:unit": "node --import tsx --test tests/unit/*.test.ts",
     "proposal": "node scripts/render-proposal.mjs",
     "test:build": "node --import tsx --test --test-concurrency=1 tests/build/*.test.ts",
-    "catalog:audit": "node --import tsx scripts/catalog-audit.ts"
+    "catalog:audit": "node --import tsx scripts/catalog-audit.ts",
+    "wp:dev": "node scripts/wp/plugin.mjs build && node scripts/wp/playground.mjs",
+    "plugin:build": "node scripts/wp/plugin.mjs build",
+    "plugin:zip": "node scripts/wp/plugin.mjs zip",
+    "plugin:lint": "node scripts/wp/plugin.mjs lint",
+    "test:plugin-unit": "node --import tsx --test tests/wp/php-unit.test.ts",
+    "test:wp": "node scripts/wp/plugin.mjs build && playwright test -c tests/wp/playwright.config.ts"
   },
   "keywords": [],
   "author": "",
@@ -31,7 +37,11 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@php-wasm/node": "3.1.68",
+    "@php-wasm/universal": "3.1.68",
     "@playwright/test": "^1.65.1",
+    "@wp-playground/cli": "3.1.68",
+    "esbuild": "0.28.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"
   },
