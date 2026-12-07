@@ -1,8 +1,11 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, commercial]
   pull_request:
+
+# The live Store API is never called from CI: production builds use a local
+# mock Store API (tests/build), so CI cannot touch the client's systems.
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
@@ -14,11 +17,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx astro check
+      - run: npm run test:unit
+      # Demo target (default): the deployed demonstration, tested in the browser.
       - run: npm run build
       - run: npx playwright install --with-deps chromium webkit
       - run: npx playwright test
         env:
           WEBKIT: '1'
+      # demo, preview and production builds: routes, headers, robots, links, catalogue failure modes.
+      - run: npm run test:build
       - uses: actions/upload-artifact@v4
         if: always()
         with:

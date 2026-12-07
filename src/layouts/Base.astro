@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Mark from '../components/Mark.astro';
 import { company } from '../data/company';
+import { DEPLOY } from '../lib/deploy-target';
 import serifFont from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
 import sansFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 
@@ -30,21 +31,20 @@ const nav = [
 ];
 ---
 <!doctype html>
-<html lang="en-AE">
+<html lang="en-AE" data-target={DEPLOY.demo ? undefined : DEPLOY.target}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <!-- Unofficial concept pending owner approval: keep out of search indexes. -->
-  <meta name="robots" content="noindex, nofollow, noarchive" />
+  {!DEPLOY.indexable && <><!-- Unofficial concept pending owner approval: keep out of search indexes. --> <meta name="robots" content="noindex, nofollow, noarchive" /></>}
   <link rel="canonical" href={canonical} />
   <meta name="theme-color" content="#f2eee7" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Global Aroma (concept)" />
+  <meta property="og:site_name" content={DEPLOY.conceptLabels ? 'Global Aroma (concept)' : 'Global Aroma'} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
@@ -54,17 +54,27 @@ const nav = [
   <meta property="og:image:alt" content="Global Aroma: contour lines drawn from a fragrance's notes, with the group's three divisions." />
   <meta name="twitter:card" content="summary_large_image" />
   <script is:inline>document.documentElement.classList.add('js');</script>
+  {!DEPLOY.brief && (
+    /* No /brief route outside the demo (it redirects to Contact): hide the
+       controls that only feed the brief until the design phase replaces them. */
+    <style is:inline set:html={`.brief-pill,
+.mm[href="/brief"],
+[data-brief-add],
+[data-pd-brief],
+[data-dlg-add],
+[data-f-brief],
+[data-toast] a[href="/brief"] { display: none !important; }`} />
+  )}
   <slot name="head" />
 </head>
 <body style={accent ? `--accent:${accent}` : undefined}>
   <a class="skip" href="#main">Skip to content</a>
-  <!-- Owner review only: remove at launch. -->
-  <div class="review-bar" role="note">
+  {DEPLOY.demo && <><!-- Owner review only: remove at launch. -->{" "}<div class="review-bar" role="note">
     <div class="wrap review-in">
       <span><b>Proposal preview</b><span class="review-sub"> · an unofficial working concept for Global Aroma</span></span>
       {review ? <a href="/">Go to the website →</a> : <a href="/review/">Owner review guide →</a>}
     </div>
-  </div>
+  </div></>}
   <header class="nav" data-nav>
     <div class="wrap nav-in">
       <a class="brand" href="/">
@@ -136,7 +146,7 @@ const nav = [
         </div>
       </div>
       <div class="footer-base">
-        <p class="concept-note">Unofficial design concept for Global DWC LLC, pending owner approval. Not the official website. Photographs marked “Concept” are illustrative, not the company’s own installations. <a href="/review/">Owner review guide</a></p>
+        {DEPLOY.conceptLabels && <p class="concept-note">Unofficial design concept for Global DWC LLC, pending owner approval. Not the official website. Photographs marked “Concept” are illustrative, not the company’s own installations. {DEPLOY.demo && <a href="/review/">Owner review guide</a>}</p>}
         <p>© {new Date().getFullYear()} Global DWC LLC</p>
       </div>
     </div>

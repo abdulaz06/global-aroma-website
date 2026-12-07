@@ -1,4 +1,10 @@
 /**
+ * @deprecated Superseded by the WordPress plugin (wordpress/ga-order-screen,
+ * brief §5 "Superseded older docs" and §8). Not imported by any page; kept
+ * only while tests/unit/staff.test.ts documents its fail-closed behaviour.
+ * Delete together with that test once the plugin is installed on staging.
+ */
+/**
  * Gatekeeper for any future live staff data. FAILS CLOSED.
  *
  * Live order access needs ALL of:
