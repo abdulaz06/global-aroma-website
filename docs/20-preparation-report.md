@@ -94,13 +94,13 @@ One read of `https://globalaroma.me/wp-json/wc/store/v1/products`, GET only, con
 
 ### Differences since the 27 Nov snapshot
 
-**None in the data.** Same 62 IDs, names, slugs, SKUs, categories, types, prices, purchasability, images and variation IDs. The 44 variation prices the snapshot inferred ("only 500 ml is priced") are now confirmed by direct reads. The only differences were encoding (`&#038;`, a non-breaking space), which the normaliser now decodes.
+**None in the data.** Same 62 IDs, names, slugs, SKUs, categories, types, prices, purchasability, images and variation IDs. All 178 variation prices and purchasability flags the snapshot inferred ("only 500 ml is priced") are now confirmed by direct reads. The only differences were encoding (`&#038;`, a non-breaking space), which the normaliser now decodes.
 
 **Proposal (needs Abdul's approval, not applied):** mark all 182 variations in `snapshot.ts` as verified, with their `pa_volume` attributes, and record 7 Dec 2026 as the snapshot date. That would give the **demo** direct cart links for 45 more oils. Not done, because the snapshot is a reviewed artefact and the prompt says not to change it without approval.
 
 ### New risks and facts
 
-1. **Possible REST response caching (LiteSpeed).** The product list carried `Last-Modified: 8 Oct 2026`, two months old, although WordPress REST responses normally carry no such header. If LiteSpeed Cache (or Hostinger's cache) caches Store API responses, a rebuild could read stale prices, which would break the "within a few minutes" target. **Check on day 1:** LiteSpeed Cache → Cache → "Cache REST API" setting and purge behaviour on product save. Unconfirmed: a header only.
+1. **Possible REST response caching (LiteSpeed).** All three responses carried the same `Last-Modified: Thu, 08 Oct 2026 07:13:13 GMT`. The benign reading is that it reflects the last product change (the product images are from October 2026 uploads). The risky reading is a cached response. If LiteSpeed Cache (or Hostinger's cache) caches Store API responses, a rebuild could read stale prices and miss the "within a few minutes" target. **Check on day 1:** LiteSpeed Cache → Cache → "Cache REST API", and whether a product save purges it. Then confirm on staging that a price change appears in the next read. Unconfirmed: a header only.
 2. **MAINSAIL needs a store fix** (remove the stray local "Volume" attribute) before it can have a direct cart link. Already covered by D3 (Q9).
 3. **Build time and quota:** the full catalogue read is 3 requests and about 3 s. It is not a factor for the 500-builds-a-month budget.
 4. The read from this machine was not blocked. A read from Cloudflare's build network is still to be tested on day 2 (brief §11), because WAF rules often treat datacentre IP ranges differently.
